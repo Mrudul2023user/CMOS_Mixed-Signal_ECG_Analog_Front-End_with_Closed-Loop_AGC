@@ -1,0 +1,19 @@
+# Cadence Virtuoso / Spectre artifacts (in case library or sim data is added later)
+*.log
+*.psf/
+*.raw
+*.cdslck
+*.cdslck.*
+.cadence/
+cds.lib.*
+simulation/
+.oalib
+*.bak
+*~
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
