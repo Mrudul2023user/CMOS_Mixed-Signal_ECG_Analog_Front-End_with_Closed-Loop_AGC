@@ -49,8 +49,7 @@ flowchart LR
 - **Schmitt trigger:** hysteresis comparator centered at 600 mV, output swings
   0 V to 1.2 V.
 - **Operating point:** 1.2 V single supply, 600 mV common-mode level.
-- **Stimulus:** synthetic 1.2 Hz heartbeat pulse plus a 0.1 Hz sinusoidal drift
-  (see [`results/11_testbench`](results/11_testbench)).
+- **Stimulus:** synthetic 1.2 Hz heartbeat pulse plus a 0.1 Hz sinusoidal drift.
 
 ## Key results
 
@@ -58,22 +57,16 @@ flowchart LR
   output reports **72.64 BPM** over a 10 s transient, for a 1.2 Hz (72 BPM)
   synthetic input with 0.1 Hz drift.
 
-  ![BPM result](results/10_top_level_closed_loop_agc/bpm_result.png)
-
 - **Top-level closed-loop schematic:**
 
-  ![Top level schematic](results/10_top_level_closed_loop_agc/schematic.png)
 
 - **Closed-loop transient (10 s):** the PGA enable lines (`EN_0P5`, `EN_1`,
   `EN_2`, `EN_5`) switch as the drift moves the signal, and the final output
   (bottom trace) is a 0 V to 1.2 V pulse train.
 
-  ![Closed loop transient](results/10_top_level_closed_loop_agc/transient_10s.png)
 
 - **Without AGC, for contrast:** the same chain with fixed gain, where the
-  drift pushes the amplified signal around the threshold.
-
-  ![Open loop transient](results/09_top_level_open_loop_no_agc/transient_response.png)
+  drift pushes the amplified signal around the
 
 - **Block-level numbers (from the Virtuoso simulations):**
   - 2-stage op-amp: 68.33 dB open-loop gain, 54.37 degrees phase margin,
@@ -95,9 +88,7 @@ transients) is in [`results/`](results/README.md) and in the slides.
   data such as the MIT-BIH database.
 - **Output dropout in the 10 s run:** in the full 10 s closed-loop transient
   the digital output pauses for roughly 1.5 s (about 1.8 s to 3.3 s) before the
-  AGC recovers and the pulse train resumes. The zoomed windows in
-  [`results/10_top_level_closed_loop_agc`](results/10_top_level_closed_loop_agc)
-  show the recovered region.
+  AGC recovers and the pulse train resumes.
 - **Ideal bias sources:** the on-chip bandgap reference is not yet integrated;
   ideal DC voltage and current sources are used.
 - **No Virtuoso library or netlists in this repo:** the design is documented
